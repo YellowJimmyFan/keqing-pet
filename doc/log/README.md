@@ -11,4 +11,4 @@
 
 | 日期 | 摘要 |
 | --- | --- |
-| [2027-01-01](2027-01-01.md) | 初始化仓库与目录，完成 Coopanion 分析初稿和 SKILL 路线图；确认轻量个人版需求并写入 `doc/prd.md`；用 archify 出架构图；新建根目录 `AGENTS.md`；新增 `doc/status.md` 进度单与 M0 退出条件，忽略 `.archify/` |
+| [2027-01-01](2027-01-01.md) | 初始化仓库与目录，完成 Coopanion 分析初稿和 SKILL 路线图；确认轻量个人版需求并写入 `doc/prd.md`；用 archify 出架构图；新建根目录 `AGENTS.md`；新增 `doc/status.md` 进度单与 M0 退出条件，忽略 `.archify/`；自建进度时间树 `scripts/progress.mjs` → `doc/progress.html` |

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q版刻晴 · 时间树</title>
+<style>
+:root{
+  --bg:#f6f5f2; --card:#ffffff; --line:#e3e0d9; --fg:#23211d; --muted:#7a756b;
+  --green:#2e8b57; --green-bg:#e6f2ea; --amber:#b4741a; --amber-bg:#fbf0dd; --blue:#2f6db3; --blue-bg:#e8effa;
+  --shadow:0 1px 2px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#171614; --card:#211f1c; --line:#35322d; --fg:#e9e5dd; --muted:#9a9488;
+    --green:#6cc294; --green-bg:#1d3127; --amber:#e0a54b; --amber-bg:#352a18; --blue:#7fb0ea; --blue-bg:#1c2a3d;
+    --shadow:none; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.top{padding:20px 28px 14px;border-bottom:1px solid var(--line)}
+.top h1{margin:0 0 4px;font-size:18px;font-weight:600}
+.top .sub{color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:20px;padding:20px 28px 40px;max-width:1240px;margin:0 auto}
+@media (max-width:860px){.layout{grid-template-columns:1fr;padding:16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.02em}
+.card h2 small{font-weight:400;color:var(--muted);margin-left:6px}
+.one{margin:0 0 12px;font-size:13px}
+.one b{background:var(--amber-bg);color:var(--amber);padding:0 3px;border-radius:3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stats div{background:var(--bg);border-radius:8px;padding:8px 6px;text-align:center}
+.stats b{display:block;font-size:16px}
+.stats span{font-size:11px;color:var(--muted)}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:3px}
+.mile{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.mile li{display:flex;align-items:center;gap:9px;padding:5px 4px;border-radius:6px;font-size:13px}
+.mile li b{display:block;font-weight:500;line-height:1.35}
+.mile li small{display:block;color:var(--muted);font-size:11px;line-height:1.3}
+.mile .mark{width:8px;height:8px;border-radius:50%;flex:none;background:var(--line)}
+.mile li.done .mark{background:var(--green)}
+.mile li.doing .mark{background:var(--amber)}
+.mile li.doing{background:var(--amber-bg)}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.check li{display:flex;gap:8px;font-size:12.5px;align-items:flex-start}
+.check .box{flex:none;width:15px;height:15px;margin-top:2px;border:1px solid var(--line);border-radius:4px;font-size:11px;line-height:13px;text-align:center;color:var(--green)}
+.check li.on .box{background:var(--green-bg);border-color:var(--green)}
+.check li.on span:last-child{color:var(--muted);text-decoration:line-through}
+.next{margin:0;padding-left:18px;font-size:12.5px;display:grid;gap:4px}
+.block{margin:0;padding-left:16px;font-size:12.5px;display:grid;gap:4px;color:var(--muted)}
+.empty{color:var(--muted);font-size:12px;margin:0}
+.tree{min-width:0}
+.tree>h2{margin:2px 0 2px;font-size:15px;font-weight:600}
+.hint{color:var(--muted);font-size:12px;margin:0 0 14px}
+.day{display:grid;grid-template-columns:96px 1fr;gap:0 16px;margin-bottom:16px}
+.date{position:relative;padding-top:8px;font-size:12.5px;color:var(--muted);text-align:right}
+.date b{color:var(--fg);font-weight:600}
+.date::after{content:"";position:absolute;right:-11px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--fg)}
+.branches{border-left:1px solid var(--line);padding:2px 0 2px 20px;display:grid;gap:6px;min-width:0}
+.leaf{position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12.5px}
+.leaf::before{content:"";position:absolute;left:-21px;top:16px;width:15px;height:1px;background:var(--line)}
+.leaf .t{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:8px}
+.leaf code{font:12px ui-monospace,Consolas,monospace;color:var(--blue);margin-right:8px}
+.pill{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:999px;margin-right:8px;vertical-align:1px}
+.pill.log{background:var(--blue-bg);color:var(--blue)}
+.pill.commit{background:var(--green-bg);color:var(--green)}
+.leaf.log summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:0}
+.leaf.log summary::-webkit-details-marker{display:none}
+.leaf.log summary::after{content:"＋";margin-left:auto;color:var(--muted);font-size:12px;padding-left:10px}
+.leaf.log[open] summary::after{content:"－"}
+.leaf.log summary .ttl{font-weight:500}
+.detail{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);display:grid;gap:8px}
+.field h4{margin:0 0 2px;font-size:11.5px;color:var(--muted);font-weight:600}
+.field p{margin:0;color:var(--fg);font-size:12.5px}
+.field ul{margin:0;padding-left:16px;display:grid;gap:2px;font-size:12.5px}
+.commit .ttl{font-weight:400}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Q版刻晴（暂定名）· 进度时间树</h1>
+  <div class="sub">数据截止 2027-01-01 15:16　·　数据来自 doc/status.md、git 提交、doc/log/　·　重跑 <code>node scripts/progress.mjs</code> 刷新</div>
+</header>
+<main class="layout">
+  <aside>
+    <section class="card">
+      <h2>现在在哪<small>2027-01-01 15:16</small></h2>
+      <p class="one">规格与文档阶段已完成，<b>M0 尚未开工</b>：仓库里还没有 `package.json`、`src/`、`app/`，代码 0 行。</p>
+      <div class="stats">
+        <div><b>4</b><span>次提交</span></div>
+        <div><b>1/7</b><span>里程碑</span></div>
+        <div><b>0/9</b><span>当前清单</span></div>
+        <div><b>7</b><span>篇日志</span></div>
+      </div>
+      <div class="bar"><i style="width:14%"></i></div>
+      <ul class="mile"><li class="done">
+        <span class="mark"></span>
+        <div><b>立项与规格</b><small>已完成</small></div>
+      </li><li class="todo">
+        <span class="mark"></span>
+        <div><b>M0 · 骨架与占位 pack</b><small>未开始</small></div>
+      </li><li class="todo">
+        <span class="mark"></span>
+        <div><b>M1 · 对话</b><small>未开始</small></div>
+      </li><li class="todo">
+        <span class="mark"></span>
+        <div><b>M2 · 番茄钟</b><small>未开始</small></div>
+      </li><li class="todo">
+        <span class="mark"></span>
+        <div><b>M3 · 情境感知</b><small>未开始</small></div>
+      </li><li class="todo">
+        <span class="mark"></span>
+        <div><b>M4 · 记忆与设置收尾</b><small>未开始</small></div>
+      </li><li class="todo">
+        <span class="mark"></span>
+        <div><b>M5 · 发布</b><small>未开始</small></div>
+      </li></ul>
+    </section>
+    <section class="card">
+      <h2>M0 骨架与占位 pack<small>退出条件 0/9</small></h2>
+      <ul class="check"><li class=""><span class="box"></span><span>`npm install &amp;&amp; npm start` 弹出透明、置顶、无边框的单个窗口</span></li><li class=""><span class="box"></span><span>透明区鼠标穿透，只有桌宠与可交互矩形接收点击</span></li><li class=""><span class="box"></span><span>占位 pack 显示在当前显示器工作区底边，`idle` 呼吸 + 眨眼</span></li><li class=""><span class="box"></span><span>自动漫步沿底边左右走（30–60 秒一次、100–300px，可关），不跨屏</span></li><li class=""><span class="box"></span><span>可拖到任意位置，松手落回所在显示器底边，拖动时 `drag` 倾斜回弹</span></li><li class=""><span class="box"></span><span>左键单击 = 摸头/戳一下，右键 = 菜单，双击留给 M1</span></li><li class=""><span class="box"></span><span>托盘 4 项：打开设置 / 暂停番茄钟（无任务置灰）/ 安静模式 / 退出；左键单击开设置</span></li><li class=""><span class="box"></span><span>设置窗口空壳能打开</span></li><li class=""><span class="box"></span><span>`npx tsc --noEmit` 无报错</span></li></ul>
+    </section>
+    <section class="card">
+      <h2>下一步</h2>
+      <ol class="next"><li>搭骨架：`package.json`、`tsconfig.json`、esbuild 构建脚本、`app/main.ts`、`app/preload.ts`、`src/pet/`、`src/settings/`、`src/shared/config.ts`</li><li>写自研占位 pack：`assets/packs/placeholder/`（SVG/Canvas 团子 + `pack.json` + 渲染引擎最小帧求值）</li><li>接窗口交互：透明单窗 + 点击穿透 + 拖动 + 漫步 + 托盘 + 设置空壳</li><li>按上面清单本机走一遍，全部勾选后进入 M1</li></ol>
+    </section>
+    <section class="card">
+      <h2>卡点</h2>
+      <ul class="block"><li>无阻塞。</li><li>悬而未决：刻晴素材分层规格（PRD 已明确暂缓，不阻塞 M0–M2）；架构图是否导出进 `doc/` 待定，本地在 `.archify/architecture-keqing-pet-20270101-145957/keqing-pet-architecture.html`。</li></ul>
+    </section>
+  </aside>
+  <section class="tree">
+    <h2>时间树</h2>
+    <p class="hint">每个日期是一根树干，枝条上挂着当天的日志与提交；最新在上，点日志条目展开细节。</p>
+    <div class="day">
+        <div class="date"><b>2027-01-01</b></div>
+        <div class="branches"><details class="leaf log">
+            <summary>
+              <span class="t">15:16</span>
+              <span class="pill log">日志</span>
+              <span class="ttl">自建进度时间树 doc/progress.html</span>
+            </summary>
+            <div class="detail"><div class="field"><h4>做了什么</h4><ul><li>想装「时间树」类插件，插件市场搜索无对应项（返回的是日期计算器、排程日历、智慧树教学等无关插件），改为自建。</li><li>新增 `scripts/progress.mjs`（零依赖，Node 直接跑）：读 `doc/status.md`（一句话、里程碑总览、当前里程碑勾选清单、下一步、卡点）、`git log`、`doc/log/*.md`，生成单文件 `doc/progress.html`。</li><li>页面左侧「现在在哪」：统计数字（提交 / 里程碑 / 当前清单 / 日志）、进度条、里程碑状态、退出条件、下一步、卡点；右侧「时间树」：每个日期一根树干，当天的日志与提交是枝条，日志条目点开看「做了什么 / 决定了什么 / …」。</li><li>「数据截止」取 status 更新时间、最后一次提交、最后一条日志三者中最晚的，内容没变重跑不会产生无意义 diff。</li><li>`README.md`、`doc/README.md` 目录表补 `doc/progress.html`；`AGENTS.md` 收尾第 2 条补「更新后运行 `node scripts/progress.mjs` 刷新」。</li></ul></div><div class="field"><h4>决定了什么</h4><ul><li>不引第三方插件：进度的唯一事实来源仍是 `doc/status.md`，时间树只是它的只读渲染，避免两头维护。</li><li>`doc/progress.html` 入库，双击即可看；要改样式只改脚本，不手改生成的 HTML。</li></ul></div><div class="field"><h4>下一步</h4><p>进入 M0 骨架；每次收尾更新 status 后跑一次脚本，时间树自动长出新枝。</p></div></div>
+          </details><details class="leaf log">
+            <summary>
+              <span class="t">15:15</span>
+              <span class="pill log">日志</span>
+              <span class="ttl">用 technical-writing 与 writing-for-agents 写根目录 AGENTS.md</span>
+            </summary>
+            <div class="detail"><div class="field"><h4>做了什么</h4><ul><li>在仓库根目录新建 `AGENTS.md`，作为给 AI 代理的常驻规则。</li><li>内容分三块：按情形指向 `doc/prd.md` 等文档的查阅表；7 条硬约束（PRD 锁定项先改文档再改代码、MIT 与 AGPL 边界、素材只放本地、Key 不落盘到仓库、默认参数单一来源 `src/shared/config.ts`、模型调用只在主进程走 preload 白名单 IPC、不引测试框架、中文书写）；每次改动的收尾三步（类型检查与 `npm start` 手动走查、追加当天日志、提交前查暂存区）。</li></ul></div><div class="field"><h4>决定了什么</h4><ul><li>AGENTS.md 只放跨任务常驻的规则和查文档的路标，规格与参数不复制，避免和 `doc/prd.md` 两头维护。</li><li>收尾清单写明可验证的完成标准：`npx tsc --noEmit` 无报错，且改动流程在本机 Windows 手动可操作。</li></ul></div><div class="field"><h4>下一步</h4><p>决定是否提交 `AGENTS.md` 与日志更新；M0 开发时按 AGENTS.md 的收尾步骤执行。</p></div></div>
+          </details><div class="leaf commit">
+              <span class="t">15:12</span>
+              <span class="pill commit">提交</span>
+              <code>e89ed92</code>
+              <span class="ttl">docs: 新增 doc/status.md 进度单与 M0 退出条件，忽略 .archify/</span>
+            </div><details class="leaf log">
+            <summary>
+              <span class="t">15:12</span>
+              <span class="pill log">日志</span>
+              <span class="ttl">增加进度单 doc/status.md，给里程碑立退出条件</span>
+            </summary>
+            <div class="detail"><div class="field"><h4>做了什么</h4><ul><li>新建 `doc/status.md`：当前里程碑（M0 未开始）、M0–M5 总览、M0 九条退出条件清单、下一步 4 步、卡点、已完成清单、最近提交。</li><li>`.gitignore` 增加 `.archify/`，本地 3.4M 的架构图验证产物不再作为未跟踪文件出现（架构图本地路径记在 status.md 的「卡点与悬置」里）。</li><li>`AGENTS.md`：「先读对应文档」表中「新会话接手」先指向 `doc/status.md`；收尾步骤新增一条：有实质进展时更新 `doc/status.md`。</li><li>`README.md`、`doc/README.md` 目录表补上 `doc/status.md` 一行。</li></ul></div><div class="field"><h4>决定了什么</h4><ul><li>进度分两层：`doc/status.md` 写「此刻在哪」（当前里程碑、退出条件勾选、下一步、卡点、更新时间）；`doc/log/` 继续记过程流水账；`doc/prd.md` 只管目标与规格。</li><li>每个里程碑给可勾选的退出条件，按本机手动走查逐项勾，全部勾完才进下一个里程碑。</li><li>小步提交，一次提交只做一件事，让 `git log --oneline` 本身就是进度条。</li></ul></div><div class="field"><h4>下一步</h4><p>进入 M0：搭 Electron + TS + esbuild 骨架、写自研占位 pack、接窗口交互与托盘，按 `doc/status.md` 的 M0 清单走查。</p></div></div>
+          </details><details class="leaf log">
+            <summary>
+              <span class="t">15:05</span>
+              <span class="pill log">日志</span>
+              <span class="ttl">用 archify 画系统架构图</span>
+            </summary>
+            <div class="detail"><div class="field"><h4>做了什么</h4><ul><li>基于 `doc/prd.md` 用 `archify` 生成架构图（`architecture` · showcase · zh-CN），产物 `.archify/architecture-keqing-pet-20270101-145957/keqing-pet-architecture.html`，候选 JSON 同目录 `candidate.json`。</li><li>画面：12 个组件（用户 / 桌宠窗口 / 设置窗口 / Preload IPC 桥 / 主进程外壳 / 对话核心 / 番茄钟状态机 / 情境感知 / 本地数据目录 / 形象包 pack / 模型 API / Windows 前台窗口），两个边界（主进程、渲染进程），20 条连线，3 张卡片（无 Key 也能用 / 专注时静音 / 本地隐私边界）。</li><li>绿色主路径：用户 → 桌宠窗口 → Preload IPC 桥 → 主进程外壳 → 对话核心 → 模型 API，SSE 文本增量原路流回气泡。</li></ul></div><div class="field"><h4>决定了什么</h4><ul><li>图里把「人设提示词 + 标记解析 + SSE 客户端」合并为一个「对话核心」节点（代码里仍分 `core/persona` 与 `core/llm`）；`memory.md` 以「对话核心 → 本地数据目录」一条边表示，不单独画 `core/memory` 节点。</li><li>托盘 / 全局热键 / 窗口 / 鼠标位置归「主进程外壳」；情境感知只有「分类标签 → 主进程外壳」一条出边，开关与轮询间隔写在节点 detail 里。</li><li>输出目录 `.archify/` 未加入 `.gitignore`，也尚未提交。</li></ul></div><div class="field"><h4>下一步</h4><p>确认架构图后决定是否把导出的 SVG 放进 `doc/`；M0 按此图搭骨架。</p></div></div>
+          </details><details class="leaf log">
+            <summary>
+              <span class="t">14:40</span>
+              <span class="pill log">日志</span>
+              <span class="ttl">grill-me 三轮问询完成 → PRD 定稿并提交</span>
+            </summary>
+            <div class="detail"><div class="field"><h4>决定了什么</h4><ul><li>形象路线 **A 分件立绘 + 代码驱动**；自研数据驱动 pack（`pack.json` + 关键帧 + 程序化 modifier），不兼容 Coopanion 的 `model.json`；一次性转换脚本把大肥鱼素材转过来，缺动作按 `vocabMap` 降级到 `idle`；刻晴素材分层规格**暂缓**（等素材出现再定）。</li><li>公开仓库带自研占位 pack（`assets/packs/placeholder/`）；大肥鱼与刻晴素材只放本地 `assets/character/`，永不提交。</li><li>单 BrowserWindow 装桌宠 + 气泡 + 输入框，透明区 `setIgnoreMouseEvents(true,{forward:true})` 穿透。</li><li>自动漫步（30–60s/次、100–300px、可关）限当前显示器 workArea，不跨屏；活动范围按显示器底边。</li><li>形象包与动作词表 12 条锁定；`look` 用主进程 `screen.getCursorScreenPoint()` 每 100ms 推给渲染层。</li><li>番茄钟：专注结束自动进休息、休息结束回 idle 等手动；脚边常驻 `MM:SS`；系统通知音（Electron Notification）；专注中禁用一切主动情境气泡，只留「剩 5 分钟」。</li><li>对话：双击或 `Ctrl+Alt+K`（仅此一个全局热键，可改，失败回退双击）；Enter 发送 / Shift+Enter 换行 / Esc 收起并中断流式；多行自适应最多 4 行；气泡 ≤320px、每条 ≤60 字、一次排队 ≤3 条；`【动作词】` 最多 1 个、`【记】` 独立一行最多 1 条，多余丢弃。</li><li>人设：自称「我」偶尔「本小姐」，称用户「你」；毒舌只对熬夜/拖延/走神；1–3 句、60 字内、无 emoji；不主动闲聊、不主动用原神设定。</li><li>`memory.md`：`## 关于你` + `## 记忆条目`（`- YYYY-MM-DD：内容`），上限 4000 字 / 50 条，满则覆盖最旧；明文可读，设置页可清空。</li><li>无 Key / 断网仍可用桌宠、番茄钟、情境感知；流式首字 15s、总 90s 超时，失败不自动重试；首次启动自动开设置页提示填 Key。</li><li>前台采集改用**原生模块**：`koffi` FFI 直接调 user32/kernel32（GetForegroundWindow / GetWindowTextW / GetWindowThreadProcessId / OpenProcess / QueryFullProcessImageNameW），零编译链；失败备选自写 addon；异常时自动关情境感知并在设置页显示不可用。`idle` 用 `powerMonitor.getSystemIdleTime()`（5 分钟）+ 锁屏事件。</li><li>托盘 4 项：打开设置 / 暂停番茄钟（无任务置灰）/ 安静模式（只压主动气泡与动作）/ 退出；左键单击托盘 = 打开设置。</li><li>开机自启：v1 不做，从设置页删掉（解决 PRD §2.3 与 §4.5 的矛盾）。</li><li>构建：单包 npm + TypeScript + esbuild + `tsc --noEmit` + electron-builder zip；不引 React/Vite/pnpm workspace。目录骨架 `app/`、`src/{pet,settings,shared,core/{llm,persona,pomodoro,context,memory}}/`、`assets/packs/placeholder/`、`assets/character/`（不进库）、`scripts/`。</li><li>默认参数集中 `src/shared/config.ts`（§6.4 表）。</li><li>里程碑修订：M0 占位 pack 可动 + 托盘 + 设置空壳；M1 对话 + 最小设置页（供应商/Base URL/模型/Key）；M2 番茄钟；M3 情境感知；M4 记忆 + 设置补齐 + 首次引导；M5 zip + README。</li><li>发布边界：clone 后占位 pack 可跑；只发 zip；验收以本机手动走一遍为准，不设自动化测试门槛。</li></ul></div><div class="field"><h4>产出</h4><p>`doc/prd.md` 重写定稿（状态、范围、设计决策、功能规格、pack 规格、技术方案、默认参数、里程碑、验收边界、风险）。</p></div><div class="field"><h4>仍待决定 / 下一步</h4><ul><li>刻晴素材分层规格（暂缓，素材出现再定）。</li><li>进入 M0 开发：搭 Electron + TS + esbuild 骨架、占位 pack、托盘、设置空壳。</li><li>本机环境已确认：Node v22.23.4 / npm 10.9.9 / git 2.55。</li></ul></div></div>
+          </details><div class="leaf commit">
+              <span class="t">14:39</span>
+              <span class="pill commit">提交</span>
+              <code>3c86d2a</code>
+              <span class="ttl">docs: 三轮 grill-me 结论写回 PRD，定稿需求与 M0-M5 里程碑</span>
+            </div><div class="leaf commit">
+              <span class="t">13:56</span>
+              <span class="pill commit">提交</span>
+              <code>2eba067</code>
+              <span class="ttl">docs: 确认轻量个人版范围，新增 PRD，更新日志与索引</span>
+            </div><details class="leaf log">
+            <summary>
+              <span class="t">13:55</span>
+              <span class="pill log">日志</span>
+              <span class="ttl">需求范围确认 → 写入 PRD</span>
+            </summary>
+            <div class="detail"><div class="field"><h4>决定了什么</h4><ul><li>定位：**轻量个人版**，只做 Windows、只做简体中文；去掉语音识别、语音合成、遥测、统计、多语言、CUA、扩展市场、装扮系统、自动更新等。</li><li>许可证：**MIT**（只借鉴 Coopanion 设计，不复制其 AGPL 代码）。</li><li>模型供应商：只接 **DeepSeek** 和 **OpenAI**（统一走 OpenAI 兼容接口）。</li><li>差异化功能三项全要：番茄钟专注伙伴、前台窗口情境反应（写代码/看文档/开会等）、刻晴人设文字陪伴。</li><li>无声版交互：不单独做对话页；双击桌宠或按快捷键在气泡位置展开输入框。</li><li>形象素材（刻晴相关美术）不进公开仓库，放本地 `assets/character/`。</li></ul></div><div class="field"><h4>产出</h4><ul><li>`doc/prd.md`：范围、关键决策、功能规格、技术建议、里程碑 M0–M5。</li><li>动作/表情词表草案 12 个词条。</li></ul></div><div class="field"><h4>仍待决定</h4><ul><li>形象动画方案：A 分件立绘 + 代码驱动（推荐起手）/ B 序列帧 / C Spine·Live2D / D 3D VRM。</li><li>番茄钟结束是否加提示音。</li><li>美术素材来源（自绘 / 约稿 / AI 参考后人工修）。</li></ul></div></div>
+          </details><div class="leaf commit">
+              <span class="t">12:47</span>
+              <span class="pill commit">提交</span>
+              <code>9b993df</code>
+              <span class="ttl">chore: 初始化仓库，建立 doc 与 doc/log，补全项目分析与 SKILL 路线图</span>
+            </div><details class="leaf log">
+            <summary>
+              <span class="t"></span>
+              <span class="pill log">日志</span>
+              <span class="ttl">起步</span>
+            </summary>
+            <div class="detail"><div class="field"><h4>做了什么</h4><ul><li>将工作区初始化为 git 仓库，默认分支 `main`。</li><li>建立 `doc/` 和 `doc/log/`，写好目录约定。</li><li>完成参考项目 Coopanion 的调研，输出 `doc/coopanion-analysis.md`。</li><li>盘点现有 SKILL，输出 `doc/skill-roadmap.md`。</li></ul></div><div class="field"><h4>决定了什么</h4><ul><li>文档放 `doc/`，日志放 `doc/log/`，一天一个文件。</li><li>仓库暂时叫 `keqing-pet`（GitHub 仓库名待创建时最终确认）。</li><li>第三方角色美术素材不进仓库；API Key 等密钥不进仓库。</li></ul></div><div class="field"><h4>卡在哪</h4><p>GitHub 登录凭据已失效：`gh` 的 token 和 Git Credential Manager 里保存的凭据都被 GitHub 拒绝，SSH key 也未在 GitHub 注册。 本地提交已完成，远程仓库尚未创建和推送。需要重新 `gh auth login` 后再继续。</p></div><div class="field"><h4>下一步</h4><ul><li>重新登录 GitHub，创建远程仓库并推送 `main`。</li><li>和作者确认三件事：桌宠的差异化功能、目标平台（先 Windows 还是跨平台）、技术路线（Electron 自研 / 基于 Cortico / Tauri）。</li><li>用 `grill-me` 把立项想法问透，再写 `doc/prd.md`。</li></ul></div></div>
+          </details></div>
+      </div>
+  </section>
+</main>
+</body>
+</html>

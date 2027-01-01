@@ -1,7 +1,8 @@
 # STATUS — 现在在哪
 
-> 最后更新：2027-01-01 15:11
+> 最后更新：2027-01-01 15:16
 > 读这一页就够；详细过程看 `doc/log/`，目标与规格看 `doc/prd.md`。
+> 图示版进度时间树：`doc/progress.html`（运行 `node scripts/progress.mjs` 重新生成）。
 
 ## 一句话
 
@@ -52,6 +53,7 @@
 - `doc/coopanion-analysis.md`、`doc/skill-roadmap.md`
 - `AGENTS.md`（项目规则与收尾步骤）
 - 架构图（archify 生成，本地 `.archify/`，不入库）
+- 进度时间树：`scripts/progress.mjs` 读本页 + git 提交 + `doc/log/`，生成 `doc/progress.html`（零依赖，离线可看）
 
 ## 最近提交
 

@@ -10,6 +10,7 @@
 | --- | --- |
 | `doc/` | 项目文档：需求、分析、方案、设计、路线图 |
 | `doc/status.md` | 当前进度：在哪个里程碑、下一步、卡点 |
+| `doc/progress.html` | 进度时间树：把 status、提交和日志画成时间树（`node scripts/progress.mjs` 刷新） |
 | `doc/log/` | 开发日志，按日期命名 `YYYY-MM-DD.md`，只追加不覆盖 |
 | `doc/prd.md` | 轻量个人版 PRD：范围、决策、功能规格、技术方案 |
 | `doc/coopanion-analysis.md` | 参考项目 Coopanion 的技术与功能分析 |
