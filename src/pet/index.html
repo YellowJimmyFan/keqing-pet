@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'"
+    />
+    <title>Q版刻晴</title>
+    <link rel="stylesheet" href="./pet.css" />
+  </head>
+  <body>
+    <canvas id="pet" aria-label="桌宠"></canvas>
+    <div id="pomodoro-clock" aria-live="off"></div>
+    <div id="bubble" role="status" aria-live="polite"></div>
+    <div id="input-wrap">
+      <textarea id="chat-input" rows="1" placeholder="和我说点什么…" aria-label="和桌宠说话"></textarea>
+    </div>
+    <script src="./pet.js"></script>
+  </body>
+</html>

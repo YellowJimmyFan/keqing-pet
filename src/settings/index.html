@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'"
+    />
+    <title>设置 — Q版刻晴</title>
+    <link rel="stylesheet" href="./settings.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1>设置</h1>
+        <p class="subtitle">Q版刻晴 · 轻量个人版</p>
+      </header>
+
+      <section class="card">
+        <h2>模型与 API Key</h2>
+
+        <div class="field">
+          <label for="provider">供应商</label>
+          <select id="provider">
+            <option value="deepseek">DeepSeek</option>
+            <option value="openai">OpenAI</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="base-url">Base URL</label>
+          <input id="base-url" type="text" spellcheck="false" autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label for="model">模型名</label>
+          <input id="model" type="text" spellcheck="false" autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label for="api-key">API Key</label>
+          <input id="api-key" type="password" spellcheck="false" autocomplete="off" />
+          <small id="key-status" class="hint"></small>
+        </div>
+
+        <div class="actions">
+          <button id="save" type="button">保存</button>
+          <span id="save-status" class="status" role="status"></span>
+        </div>
+
+        <p id="key-warning" class="warning" hidden></p>
+      </section>
+
+      <section class="card">
+        <h2>桌宠</h2>
+        <label class="row" for="wander">
+          <span class="row-text">
+            <strong>自动漫步</strong>
+            <small>每 30–60 秒沿屏幕底边随机走 100–300px</small>
+          </span>
+          <input id="wander" type="checkbox" />
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>番茄钟</h2>
+        <div class="field-row">
+          <div class="field">
+            <label for="focus-minutes">专注（分钟）</label>
+            <input id="focus-minutes" type="number" step="1" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label for="short-break-minutes">短休（分钟）</label>
+            <input id="short-break-minutes" type="number" step="1" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label for="long-break-minutes">长休（分钟）</label>
+            <input id="long-break-minutes" type="number" step="1" inputmode="numeric" />
+          </div>
+        </div>
+        <div class="actions">
+          <button id="save-pomodoro" type="button">保存</button>
+          <span id="pomodoro-status" class="status" role="status"></span>
+        </div>
+        <p class="hint pomodoro-hint">每完成 4 个专注进入一次长休；正在进行的这一段仍按旧时长走完，修改从下一段开始生效。</p>
+      </section>
+
+      <p id="hotkey-hint" class="note" hidden></p>
+      <p class="note">情境感知、桌宠大小、气泡停留与记忆管理会随 M3、M4 补上。</p>
+    </main>
+    <script src="./settings.js"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "keqing-pet",
+  "productName": "Q版刻晴桌宠",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Q版刻晴桌宠（轻量个人版）：悬浮桌宠 + 番茄钟 + 情境感知 + 模型对话",
+  "license": "MIT",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs && electron .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "electron": "^45.8.3",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

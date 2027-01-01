@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="164" viewBox="0 0 156 164">
+  <defs>
+    <linearGradient id="bodyFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cdb8ff"/>
+      <stop offset="0.55" stop-color="#a98bf5"/>
+      <stop offset="1" stop-color="#8765e2"/>
+    </linearGradient>
+    <linearGradient id="hairFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7d60e0"/>
+      <stop offset="1" stop-color="#6a4ed0"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="52" cy="156" rx="17" ry="8" fill="#5a3fb0"/>
+  <ellipse cx="104" cy="156" rx="17" ry="8" fill="#5a3fb0"/>
+  <path d="M78 8 C118 8 148 40 148 86 C148 130 120 158 78 158 C36 158 8 130 8 86 C8 40 38 8 78 8 Z" fill="url(#bodyFill)" stroke="#5a3fb0" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="42" cy="102" rx="16" ry="9" transform="rotate(-28 42 102)" fill="#ffffff" opacity="0.24"/>
+  <path d="M8 86 C8 40 38 8 78 8 C118 8 148 40 148 86 C140 68 124 56 106 54 C100 46 88 44 82 52 C72 44 56 46 48 56 C32 58 16 68 8 86 Z" fill="url(#hairFill)" stroke="#5a3fb0" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>
