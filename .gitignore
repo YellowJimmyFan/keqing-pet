@@ -1,0 +1,37 @@
+# ---- 系统与编辑器 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# ---- 依赖与构建产物 ----
+node_modules/
+dist/
+build/
+out/
+release/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# ---- 本地环境与密钥（API Key 一律不进仓库） ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- 运行时数据（桌宠的记忆、设置、缓存） ----
+data/
+.cache/
+
+# ---- Python（素材处理脚本等） ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ---- AI 协作的本地工作目录 ----
+.workbuddy/
