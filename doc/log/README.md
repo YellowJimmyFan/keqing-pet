@@ -11,4 +11,4 @@
 
 | 日期 | 摘要 |
 | --- | --- |
-| [2027-01-01](2027-01-01.md) | 初始化仓库与目录，完成 Coopanion 分析初稿和 SKILL 路线图；确认轻量个人版需求并写入 `doc/prd.md`；用 archify 出架构图；新建根目录 `AGENTS.md`；新增 `doc/status.md` 进度单与 M0 退出条件，忽略 `.archify/`；自建进度时间树 `scripts/progress.mjs` → `doc/progress.html` |
+| [2027-01-01](2027-01-01.md) | 初始化仓库与目录，完成 Coopanion 分析初稿和 SKILL 路线图；确认轻量个人版需求并写入 `doc/prd.md`；用 archify 出架构图；新建根目录 `AGENTS.md`；新增 `doc/status.md` 进度单与 M0 退出条件，忽略 `.archify/`；自建进度时间树 `scripts/progress.mjs` → `doc/progress.html`；完成 M0 骨架与占位 pack（透明置顶单窗、自研 pack 与引擎、穿透/拖动/漫步/戳一戳、托盘、设置空壳）并本机走查通过；完成 M1 对话（自写 SSE 客户端、人设与标记解析、气泡流式与拆条、多行输入框、12 轮上下文、safeStorage 存 Key、最小设置页）并用本地 mock + 真实键鼠走查；完成 M2 番茄钟（纯状态机与 stats.json、主进程编排与系统通知、桌宠脚边 MM:SS 与 focus/break/pout 动作、右键菜单控制组、托盘暂停启用、设置页时长）并本机走查 |
