@@ -38,3 +38,4 @@ assets/character/
 
 # ---- AI 协作的本地工作目录 ----
 .workbuddy/
+.archify/
