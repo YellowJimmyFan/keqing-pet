@@ -79,7 +79,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.65 -apple-system,
 <body>
 <header class="top">
   <h1>Q版刻晴（暂定名）· 进度时间树</h1>
-  <div class="sub">数据截止 2027-01-01 15:16　·　数据来自 doc/status.md、git 提交、doc/log/　·　重跑 <code>node scripts/progress.mjs</code> 刷新</div>
+  <div class="sub">数据截止 2027-01-01 15:17　·　数据来自 doc/status.md、git 提交、doc/log/　·　重跑 <code>node scripts/progress.mjs</code> 刷新</div>
 </header>
 <main class="layout">
   <aside>
@@ -87,7 +87,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.65 -apple-system,
       <h2>现在在哪<small>2027-01-01 15:16</small></h2>
       <p class="one">规格与文档阶段已完成，<b>M0 尚未开工</b>：仓库里还没有 `package.json`、`src/`、`app/`，代码 0 行。</p>
       <div class="stats">
-        <div><b>4</b><span>次提交</span></div>
+        <div><b>5</b><span>次提交</span></div>
         <div><b>1/7</b><span>里程碑</span></div>
         <div><b>0/9</b><span>当前清单</span></div>
         <div><b>7</b><span>篇日志</span></div>
@@ -134,7 +134,12 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.65 -apple-system,
     <p class="hint">每个日期是一根树干，枝条上挂着当天的日志与提交；最新在上，点日志条目展开细节。</p>
     <div class="day">
         <div class="date"><b>2027-01-01</b></div>
-        <div class="branches"><details class="leaf log">
+        <div class="branches"><div class="leaf commit">
+              <span class="t">15:17</span>
+              <span class="pill commit">提交</span>
+              <code>5f32d6d</code>
+              <span class="ttl">feat: 自建进度时间树 doc/progress.html（scripts/progress.mjs 零依赖生成）</span>
+            </div><details class="leaf log">
             <summary>
               <span class="t">15:16</span>
               <span class="pill log">日志</span>
