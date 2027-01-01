@@ -6,6 +6,7 @@
 
 | 文件 | 说明 |
 | --- | --- |
+| `prd.md` | 轻量个人版 PRD：范围、决策、功能规格、技术方案 |
 | `coopanion-analysis.md` | Coopanion 项目分析：技术栈、架构、功能、可借鉴与要避开的坑 |
 | `skill-roadmap.md` | SKILL 使用路线图：从立项到发布 |
 | `log/` | 开发日志，见 `log/README.md` |
