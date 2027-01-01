@@ -79,7 +79,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.65 -apple-system,
 <body>
 <header class="top">
   <h1>Q版刻晴（暂定名）· 进度时间树</h1>
-  <div class="sub">数据截止 2027-01-01 16:48　·　数据来自 doc/status.md、git 提交、doc/log/　·　重跑 <code>node scripts/progress.mjs</code> 刷新</div>
+  <div class="sub">数据截止 2027-01-01 16:54　·　数据来自 doc/status.md、git 提交、doc/log/　·　重跑 <code>node scripts/progress.mjs</code> 刷新</div>
 </header>
 <main class="layout">
   <aside>
@@ -87,7 +87,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.65 -apple-system,
       <h2>现在在哪<small>2027-01-01 16:48</small></h2>
       <p class="one"><b>M0 骨架与占位 pack、M1 对话（本地 mock 模型走查）、M2 番茄钟已完成</b>；下一步进入 <b>M3 情境感知</b>。真实 DeepSeek / OpenAI 线上调用还需自备 Key 补验。</p>
       <div class="stats">
-        <div><b>6</b><span>次提交</span></div>
+        <div><b>9</b><span>次提交</span></div>
         <div><b>4/7</b><span>里程碑</span></div>
         <div><b>0/9</b><span>当前清单</span></div>
         <div><b>10</b><span>篇日志</span></div>
@@ -134,7 +134,22 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.65 -apple-system,
     <p class="hint">每个日期是一根树干，枝条上挂着当天的日志与提交；最新在上，点日志条目展开细节。</p>
     <div class="day">
         <div class="date"><b>2027-01-01</b></div>
-        <div class="branches"><details class="leaf log">
+        <div class="branches"><div class="leaf commit">
+              <span class="t">16:54</span>
+              <span class="pill commit">提交</span>
+              <code>5386f2f</code>
+              <span class="ttl">docs(agents): 补充长期工作准则与原子提交规则</span>
+            </div><div class="leaf commit">
+              <span class="t">16:54</span>
+              <span class="pill commit">提交</span>
+              <code>b6bd718</code>
+              <span class="ttl">docs: 更新 README 与 M0–M2 进度、日志和进度页</span>
+            </div><div class="leaf commit">
+              <span class="t">16:54</span>
+              <span class="pill commit">提交</span>
+              <code>26e6e34</code>
+              <span class="ttl">feat: 完成 M0–M2 桌宠骨架、对话与番茄钟</span>
+            </div><details class="leaf log">
             <summary>
               <span class="t">16:48</span>
               <span class="pill log">日志</span>

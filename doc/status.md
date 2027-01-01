@@ -144,4 +144,4 @@ M2 实现备注：
 - `5f32d6d` feat: 自建进度时间树 doc/progress.html（scripts/progress.mjs 零依赖生成）
 - `e89ed92` docs: 新增 doc/status.md 进度单与 M0 退出条件，忽略 .archify/
 
-> 注：M0–M2 的代码、文档改动都还在工作区尚未提交，等确认后再提交；`AGENTS.md` 里「长期工作准则」一节的本地改动也尚未提交。
+> 注：M0–M2 的代码、文档与 AGENTS.md 规则均已提交（`26e6e34`、`b6bd718`、`5386f2f`）；之后每个原子改动单独提交。
